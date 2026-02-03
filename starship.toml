@@ -1,0 +1,112 @@
+# Starship Prompt Configuration - Kanagawa Theme
+
+# Timeout for commands (milliseconds)
+command_timeout = 1000
+
+# Format of the prompt
+format = """
+[┌─](fg:#7E9CD8)\
+$directory\
+$git_branch\
+$git_status\
+$rust\
+$python\
+$nodejs\
+$java\
+$golang\
+$c\
+$cpp\
+$line_break\
+[└─](fg:#7E9CD8)\
+$character"""
+
+# Directory
+[directory]
+style = "bold fg:#DCD7BA"
+format = "[$path]($style) "
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+
+# Git Branch
+[git_branch]
+symbol = " "
+style = "bold fg:#7FB4CA"
+format = "[$symbol$branch]($style) "
+
+# Git Status
+[git_status]
+style = "fg:#E82424"
+format = "([$all_status$ahead_behind]($style) )"
+
+# Git Commit
+[git_commit]
+tag_symbol = "  "
+
+# Character (prompt symbol)
+[character]
+success_symbol = "[❯](bold fg:#98BB6C)"
+error_symbol = "[❯](bold fg:#E82424)"
+
+# Languages
+[rust]
+symbol = "󱘗 "
+style = "fg:#E46876"
+format = "[$symbol($version)]($style) "
+detect_extensions = ["rs"]
+detect_files = ["Cargo.toml", "Cargo.lock"]
+
+[python]
+symbol = " "
+style = "fg:#DCA561"
+format = "[$symbol($version)]($style) "
+detect_extensions = ["py"]
+detect_files = ["requirements.txt", "pyproject.toml", "Pipfile", "setup.py", ".python-version"]
+detect_folders = [".venv", "venv", "__pycache__"]
+
+[nodejs]
+symbol = " "
+style = "fg:#98BB6C"
+format = "[$symbol($version)]($style) "
+detect_extensions = ["js", "mjs", "cjs", "ts"]
+detect_files = ["package.json", ".node-version"]
+detect_folders = ["node_modules"]
+
+[java]
+symbol = " "
+style = "fg:#E46876"
+format = "[$symbol($version)]($style) "
+
+[golang]
+symbol = " "
+style = "fg:#7FB4CA"
+format = "[$symbol($version)]($style) "
+
+[c]
+symbol = " "
+style = "fg:#7E9CD8"
+format = "[$symbol($version)]($style) "
+
+[cpp]
+symbol = " "
+style = "fg:#957FB8"
+format = "[$symbol($version)]($style) "
+
+# Disable unused modules for speed
+[package]
+disabled = true
+
+[time]
+disabled = true
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true
+
+[memory_usage]
+disabled = true
+
+[battery]
+disabled = true
